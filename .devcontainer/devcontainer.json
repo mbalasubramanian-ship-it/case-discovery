@@ -4,5 +4,5 @@
   "features": { "ghcr.io/devcontainers/features/sshd:1": { "version": "latest" } },
   "forwardPorts": [3000],
   "portsAttributes": { "3000": { "label": "Case Discovery", "onAutoForward": "openBrowser", "visibility": "private" } },
-  "postStartCommand": "nohup bash .devcontainer/run.sh > /tmp/case-discovery.log 2>&1 &"
+  "postStartCommand": "setsid nohup bash .devcontainer/run.sh > /tmp/case-discovery.log 2>&1 < /dev/null &"
 }
