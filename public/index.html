@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case Discovery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🔎 Case Discovery</h1>
+  <span>Read-only · drafts only, nothing is sent or changed in Salesforce</span>
+  <div id="who" class="who"></div>
+</header>
+<main>
+  <!-- Shown until the user signs in -->
+  <section class="panel" id="loginPanel" hidden>
+    <h3 style="margin-top:0">Sign in to continue</h3>
+    <p>Log in with your own Salesforce account. You'll be sent to <strong id="loginHost"></strong> and returned here.</p>
+    <a class="btn" href="/auth/login">🔐 Log in with Salesforce</a>
+    <details open style="margin-top:14px">
+      <summary>Or paste your browser session token</summary>
+      <p class="hint">Log in to <strong id="tokHost"></strong> in this browser, press F12 → Application → Cookies → copy the value of <code>sid</code>. It stays in server memory only and expires within hours.</p>
+      <form id="tokForm" class="row">
+        <label class="grow">Session token (sid)
+          <input id="tokVal" type="password" placeholder="00D…!…" autocomplete="off" required>
+        </label>
+        <button type="submit">Use token</button>
+      </form>
+      <div id="tokErr" class="hint" role="alert"></div>
+    </details>
+    <p class="hint" id="cfgWarn" hidden>⚠️ The app isn't configured yet: set <code>SF_CLIENT_ID</code> in <code>.env</code> (see README.md).</p>
+  </section>
+
+  <!-- Case form -->
+  <section class="panel" id="formPanel" hidden>
+    <form id="caseForm" class="row">
+      <label class="grow">Case number or link
+        <input id="caseRef" placeholder="e.g. 488937954 or paste the case link" autocomplete="off" required>
+      </label>
+      <button id="run" type="submit">Run discovery ▶</button>
+    </form>
+    <div class="row" id="keyRow" hidden>
+      <label class="grow">LLM Gateway token <small>(kept in this browser only; or set GATEWAY_KEY in .env)</small>
+        <input id="gwKey" type="password" placeholder="sk-…" autocomplete="off">
+      </label>
+    </div>
+    <div id="status" role="status"></div>
+  </section>
+
+  <!-- Results render here, below the form -->
+  <section id="out"></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

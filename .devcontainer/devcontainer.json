@@ -1,0 +1,7 @@
+{
+  "name": "Case Discovery",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "Case Discovery", "onAutoForward": "openBrowser", "visibility": "private" } },
+  "postAttachCommand": "bash .devcontainer/run.sh"
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OAuth connected app for the Case Discovery web app.
+     Browser login (Web Server flow) with PKCE; no client secret needed.
+     Scopes: api (read data via REST) + refresh_token (stay signed in).
+     Edit contactEmail before deploying. If you host the app somewhere other than
+     localhost:3000, change callbackUrl to match APP_URL + /oauth/callback. -->
+<ConnectedApp xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Case Discovery</label>
+    <contactEmail>replace-me@example.com</contactEmail>
+    <description>Read-only discovery brief for a support case (case, account history, prior cases, licenses).</description>
+    <oauthConfig>
+        <callbackUrl>http://localhost:3000/oauth/callback</callbackUrl>
+        <isAdminApproved>false</isAdminApproved>
+        <isConsumerSecretOptional>true</isConsumerSecretOptional>
+        <isPkceRequired>true</isPkceRequired>
+        <isIntrospectAllScopes>false</isIntrospectAllScopes>
+        <scopes>Api</scopes>
+        <scopes>RefreshToken</scopes>
+    </oauthConfig>
+    <oauthPolicy>
+        <ipRelaxation>ENFORCE</ipRelaxation>
+        <refreshTokenPolicy>infinite</refreshTokenPolicy>
+    </oauthPolicy>
+</ConnectedApp>

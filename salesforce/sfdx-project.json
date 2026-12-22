@@ -1,0 +1,5 @@
+{
+  "packageDirectories": [{ "path": "force-app", "default": true }],
+  "name": "case-discovery-connected-app",
+  "sourceApiVersion": "62.0"
+}
